@@ -1,14 +1,12 @@
 # Docker
 
-## <u>101</u>
-
-### Overview
+## Overview
 
 > Docker relies on using the host OSLinux kernel (since almost all the versions of Linux use the standard kernel models) OS it was built upon, such as Red Hat, CentOS, and Ubuntu. For this reason, you can have almost any Linux OS as your host operating system and be able to layer other Linux-based operating systems on top of the host.
 
 > Docker images are built without the largest piece: the kernel or the operating system. This makes them incredibly small, compact, and easy to ship. <a name="fn-1"><sup>[1]</sup></a>
 
-### FAQ:
+## FAQ:
 
 * What is the difference between Docker and a VM (Virtual Machine)?
   > The VM is a *hardware abstraction*: it takes physical CPUs and RAM from a host, and divides and shares it across several smaller virtual machines. There is an OS and application running inside the VM, but the virtualization software usually has no real knowledge of that.
@@ -45,7 +43,7 @@
 * Why are there so many container instances listed from running a single image?
   > This is a critical security concept in the world of Docker containers! *Isolation*. Even though each docker container run command used the same image, each execution was a separate, isolated container. Each container has a separate filesystem and runs in a different namespace; by default a container has no way of interacting with other containers, even those from the same image.<a name="fn-2"><sup>[2]</sup></a>
 
-### Commands
+## Commands
 
 * View all images on your system: <br>`docker image ls`
 
@@ -56,23 +54,23 @@
 * Start a specific container instance: <br>`docker container start <container ID>`
 
 * Run a command in a running container: <br>`docker container exec`
-(example) `docker container <container ID> ls`
+<br>(example) `docker container <container ID> ls`
 
 * Run the container in an interactive terminal: <br>`run -it`
-(example) `docker container run -it alpine /bin/sh`
+<br>(example) `docker container run -it alpine /bin/sh`
 
 * Find out more about an image: <br>`docker image inspect`
 
 * Filter for specific details: <br>`docker image inspect --format "" <image>`
-(example) `docker image inspect --format "{{ json .RootFS.Layers }}" alpine`
+<br>(example) `docker image inspect --format "{{ json .RootFS.Layers }}" alpine`
 
 * Download an image: <br>`docker image pull`
 
 * View image layers: <br>`docker image history <image ID>`
 
-### Image Creation<a name="fn-3"><sup>[3]</sup></a>
+## Image Creation<a name="fn-3"><sup>[3]</sup></a>
 
-#### By Commit
+### By Commit
 
 * To inspect custom changes: <br>`docker container diff <container ID>`
 
@@ -82,7 +80,7 @@
 
 * Push to the Docker Store
 
-#### By Dockerfile
+### By Dockerfile
 
 > With a Dockerfile we are supplying the instructions for building the image, rather than just the raw binary files.
 
@@ -106,17 +104,15 @@ CMD ["node","index.js"]
 ```
 
 * Build image from dockerfile: <br>`docker image build -t <name> <path>`
-(example) `docker image build -t hello:v0.1 .`
+<br>(example) `docker image build -t hello:v0.1 .`
 
 * Run the container: <br>`docker container run <name>`
 
-### Layers
+## Layers
 
 > Images themselves are actually built in layers, and each layer is immutable. As an image is created and successive layers are added, the new layers keep track of the changes from the layer below. When you start the container running there is an additional layer used to keep track of any changes that occur as the application runs. This design principle is important for both security and data management. If someone mistakenly or maliciously changes something in a running container, you can very easily revert back to its original state because the base layers cannot be changed. Or you can simply start a new container instance which will start fresh from your pristine image. And applications that create and store data (databases, for example) can store their data in a special kind of Docker object called a volume, so that data can persist and be shared with other containers.<a name="fn-3"><sup>[3]</sup></a>
 
 ## <u>Learning Resources</u>
-
-### Free
 
 1: [Getting Started with Docker (Udemy)](https://www.udemy.com/docker-quick-start/)
 
