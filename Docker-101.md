@@ -1,5 +1,3 @@
-# Docker
-
 ## Overview
 
 > Docker relies on using the host OSLinux kernel (since almost all the versions of Linux use the standard kernel models) OS it was built upon, such as Red Hat, CentOS, and Ubuntu. For this reason, you can have almost any Linux OS as your host operating system and be able to layer other Linux-based operating systems on top of the host.
