@@ -17,6 +17,14 @@
 * What are containers?
   > Running instances of Docker images — containers run the actual applications. A container includes an application and all of its dependencies. It shares the kernel with other containers, and runs as an isolated process in user space on the host OS.<a name="#fn-2"><sup>[2]</sup></a>
 
+  > A container is launched by running an image and is a runtime instance of that image (what the image becomes in memory when executed). It runs natively on Linux and shares the kernel of the host machine with other containers. It runs a discrete process, taking no more memory than any other executable.<a name="#fn-4"><sup>[4]</sup></a>
+
+* What are services?
+  > In a distributed application, different pieces of the app are called "services". Services are really just "containers in production". A service only runs one image, but it codifies the way that image runs--what ports it should use, how many replicas of the container.. Scaling a service changes the number of container instances running, assigning more computing resources to the service in the process.<a name="#fn-6"><sup>[6]</sup></a>
+
+* What is a task?
+  > A single container running in a service is called a *task*.<a name="#fn-6"><sup>[6]</sup></a>
+
 * What are layers?
   > A Docker image is built up from a series of layers. Each layer represents an instruction in the image’s Dockerfile. Each layer except the last one is read-only.<a name="#fn-3"><sup>[3]</sup></a>
 
@@ -25,6 +33,11 @@
 
 * What is a Dockerfile?
   > A text file that contains all the commands, in order, needed to build a given image. The Dockerfile reference page lists the various commands and format details for Dockerfiles.<a name="#fn-3"><sup>[3]</sup></a>
+
+  > A *Dockerfile* defines what goes on in the environment inside your container. Access to resources like networking interfaces and disk drives is virtualized inside this environment, which is isolated from the rest of the system, so ports need to be mapped to the outside world and files "copied in" to the container.<a name="#fn-5"><sup>[5]</sup></a>
+
+* What is a `docker-compose.yml` file?
+  > This is a YAML file that defines how Docker containers should behave in production.<a name="#fn-6"><sup>[6]</sup></a>
 
 * What is the *Docker daemon*?
 
@@ -51,7 +64,7 @@
 
 * Start a specific container instance: <br>`docker container start <container ID>`
 
-* Run a command in a running container: <br>`docker container exec`
+* Run a command inside a running container: <br>`docker container exec`
 <br>(example) `docker container <container ID> ls`
 
 * Run the container in an interactive terminal: <br>`run -it`
@@ -74,9 +87,9 @@
 
 * Create a local image by commit: <br>`docker container commit <container ID>`
 
-* Add a tag: : <br>`docker image tag <image ID> <name>`
+* Add a tag: <br>`docker image tag <image ID> <name>`
 
-* Push to the Docker Store
+* Push to the Docker Store: <br>`docker push username/repository:tag`
 
 ### By Dockerfile
 
@@ -89,6 +102,10 @@
 * <u>COPY</u> files from our working directory in to the container.
 
 * Specify the <u>WORKDIR</u> - the directory the container should use when it starts up.
+
+* <u>EXPOSE</u> documents which ports the application uses.
+
+* Environment variables are defined with <u>ENV</u>.
 
 * Specify a command (<u>CMD</u>) to run when the container starts.
 
@@ -110,6 +127,17 @@ CMD ["node","index.js"]
 
 > Images themselves are actually built in layers, and each layer is immutable. As an image is created and successive layers are added, the new layers keep track of the changes from the layer below. When you start the container running there is an additional layer used to keep track of any changes that occur as the application runs. This design principle is important for both security and data management. If someone mistakenly or maliciously changes something in a running container, you can very easily revert back to its original state because the base layers cannot be changed. Or you can simply start a new container instance which will start fresh from your pristine image. And applications that create and store data (databases, for example) can store their data in a special kind of Docker object called a volume, so that data can persist and be shared with other containers.<a name="#fn-3"><sup>[3]</sup></a>
 
+## Running a Load-Balanced App Intro
+
+* `docker swarm init`
+  
+* Run the specified compose file (`-c <composefile> <appname>`): <br>
+  `docker stack deploy -c <composefile> <appname>`
+
+* With each request, a task is chosen out of the running stack services, in round-robin fashion, to respond.<a name="#fn-6"><sup>[6]</sup></a>
+
+* The app can be scaled by changing the `replicas` value in `docker-compose.yml` and re-running `docker stack deploy`.
+
 ## <u>Learning Resources</u>
 
 1: [Getting Started with Docker (Udemy)](https://www.udemy.com/docker-quick-start/)
@@ -123,3 +151,9 @@ CMD ["node","index.js"]
 [2](#fn-2): [Play with Docker (s1-containers)](https://training.play-with-docker.com/ops-s1-hello/)
 
 [3](#fn-3): [Play with Docker (s1-images)](https://training.play-with-docker.com/ops-s1-images/)
+
+[4](#fn-4): [Docker Intro (p1-orientation)](https://docs.docker.com/get-started/)
+
+[5](#fn-5): [Docker Intro (p2-containers)](https://docs.docker.com/get-started/part2/)
+
+[6](#fn-6): [Docker Intro (p3-services)](https://docs.docker.com/get-started/part3/)
